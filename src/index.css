@@ -1,0 +1,11 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body{@apply bg-paper text-forest font-sans}
+h1,h2,h3{@apply font-display}
+h1{@apply text-3xl md:text-4xl font-bold mb-5}
+h2{@apply text-xl font-bold}
+@layer components{
+.btn{@apply rounded-md bg-ember px-4 py-2 font-semibold text-white disabled:opacity-50}
+.link{@apply underline underline-offset-4}
+.input{@apply w-full min-w-0 rounded-md border border-forest/30 bg-white px-3 py-2}
+.grid-cards{@apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3}
+}
