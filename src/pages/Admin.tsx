@@ -32,9 +32,9 @@ function AdminPanel() {
     <h1>Admin</h1>
     <p role="status">{msg || users.error || trips.error}</p>
     <h2>Users ({users.data.length})</h2>
-    <ul className="mb-8">{users.data.map(u => <li key={u.id}>{u.email}, joined {new Date(u.created_at).toLocaleDateString('en-IN')}</li>)}</ul>
+    <ul className="card rows empty:hidden mb-8">{users.data.map(u => <li key={u.id}>{u.email}, joined {new Date(u.created_at).toLocaleDateString('en-IN')}</li>)}</ul>
     <h2>Published trips</h2>
-    <ul>{trips.data.map(t => <li key={t.id} className="flex justify-between gap-3 py-2">
+    <ul className="card rows empty:hidden">{trips.data.map(t => <li key={t.id} className="flex justify-between gap-3 py-2">
       <span>{t.title}, {t.operator_name}</span>
       <button className="link" onClick={() => remove(t.id)}>{pending === t.id ? 'Confirm removal' : 'Remove'}</button>
     </li>)}</ul>

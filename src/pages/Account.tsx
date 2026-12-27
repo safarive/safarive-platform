@@ -45,8 +45,8 @@ export function Plans() {
   return <>
     <h1>Plans</h1>
     <div className="grid max-w-2xl gap-6 sm:grid-cols-2">
-      <section className="border-t-4 border-forest bg-white p-4"><h2>Free</h2><p>Destinations, itineraries, budgets and group trip discovery.</p></section>
-      <section className="border-t-4 border-sand bg-white p-4"><h2>Premium</h2><p>Coming later. There is nothing to buy yet.</p></section>
+      <section className="card"><h2>Free</h2><p>Destinations, itineraries, budgets and group trip discovery.</p></section>
+      <section className="card border-sun"><h2>Premium</h2><p>Coming later. There is nothing to buy yet.</p></section>
     </div>
   </>
 }

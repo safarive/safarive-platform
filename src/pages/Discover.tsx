@@ -19,8 +19,8 @@ export function Discover() {
     <input className="input mb-6 max-w-md" aria-label="Search destinations" placeholder="Search place or country" value={q} onChange={e => setQ(e.target.value)} />
     <p role="alert">{error || failed}</p>
     {!shown.length && <p>No destinations match. Try a country name.</p>}
-    <div className="grid-cards">{shown.map(p => <article key={p.id}>
-      <img src={p.image} alt={p.name} loading="lazy" className="aspect-[4/5] w-full rounded-t-full bg-sand object-cover" />
+    <div className="grid-cards">{shown.map(p => <article key={p.id} className="card">
+      <img src={p.image} alt={p.name} loading="lazy" className="aspect-[4/5] w-full rounded-xl bg-sun/20 object-cover" />
       <h2 className="mt-3">{p.name}, {p.country}</h2>
       <p>{p.blurb}</p>
       <details className="my-2"><summary>Travel guide</summary>{p.guide}</details>

@@ -19,7 +19,7 @@ export function Itineraries() {
       <input className="input" name="title" required aria-label="New trip name" placeholder="New trip name" />
       <button className="btn">Create trip</button>
     </form>
-    <ul className="divide-y divide-forest/20">{data.map(p =>
+    <ul className="card rows empty:hidden">{data.map(p =>
       <li key={p.id} className="py-3"><Link className="link font-semibold" to={`/plan/${p.id}`}>{p.title}</Link>, {p.days.length} {p.days.length === 1 ? 'day' : 'days'}</li>)}</ul>
     {!loading && !error && !data.length && <p>No trips yet. Name one above to start planning.</p>}
   </>

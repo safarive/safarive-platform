@@ -11,9 +11,9 @@ export function Dashboard() {
     <h1>Dashboard</h1>
     <p role="alert">{plans.error || saved.error}</p>
     <div className="grid-cards mb-8">{stats.map(([label, value, to]) =>
-      <Link key={label} to={to} className="border-t-4 border-ember bg-white p-4">{label}<strong className="block text-3xl">{plans.loading || saved.loading ? '…' : value}</strong></Link>)}</div>
+      <Link key={label} to={to} className="card">{label}<strong className="block text-3xl">{plans.loading || saved.loading ? '…' : value}</strong></Link>)}</div>
     <h2>Recent trips</h2>
-    <ul className="divide-y divide-forest/20">{plans.data.slice(-5).reverse().map(p =>
+    <ul className="rows">{plans.data.slice(-5).reverse().map(p =>
       <li key={p.id} className="py-3"><Link className="link" to={`/plan/${p.id}`}>{p.title}</Link></li>)}</ul>
     {!plans.loading && !plans.data.length && <Link className="link" to="/itineraries">Create your first itinerary</Link>}
   </>

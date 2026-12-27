@@ -15,9 +15,13 @@ import { Budgets } from './pages/Budgets'
 import { Plans, Profile, Settings } from './pages/Account'
 import { Admin } from './pages/Admin'
 import { demo } from './lib/supabase'
+import { Brand } from './components/Brand'
 
 const auth = (mode: 'login' | 'signup') =>
-  <main className="min-h-screen px-4 py-16"><AuthForm key={mode} mode={mode} /></main>
+  <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-sun/10 px-4 py-10">
+    <Brand />
+    <div className="card w-full max-w-md md:p-8"><AuthForm key={mode} mode={mode} /></div>
+  </main>
 
 const app = (
   <AuthProvider><HashRouter><Routes>

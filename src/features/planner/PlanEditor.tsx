@@ -14,7 +14,7 @@ export function PlanEditor({ plan: p, onChange }: { plan: Plan; onChange: (p: Pl
     <section>
       <h2>Itinerary</h2>
       <label>Start date<input type="date" className="input" value={p.start_date ?? ''} onChange={e => onChange({ ...p, start_date: e.target.value || null })} /></label>
-      {p.days.map((list, d) => <div key={d} className="mt-4 border-l-4 border-ember pl-3">
+      {p.days.map((list, d) => <div key={d} className="mt-4 card">
         <h3 className="font-bold">Day {d + 1}</h3>
         {list.map(a => <div key={a.id} className="my-2 flex gap-2">
           <input type="time" aria-label="Time" className="input !w-32" value={a.time} onChange={e => day(d, list.map(x => x.id === a.id ? { ...x, time: e.target.value } : x))} />
@@ -28,7 +28,7 @@ export function PlanEditor({ plan: p, onChange }: { plan: Plan; onChange: (p: Pl
     <section>
       <h2>Budget</h2>
       <label>Total budget (₹)<input type="number" min="0" className="input" value={p.budget || ''} onChange={e => onChange({ ...p, budget: Math.max(0, +e.target.value) })} /></label>
-      <p className={`my-3 font-semibold ${spent > p.budget ? 'text-ember' : ''}`}>{inr(spent)} planned, {inr(Math.abs(p.budget - spent))} {spent > p.budget ? 'over budget' : 'remaining'}</p>
+      <p className={`my-3 font-semibold ${spent > p.budget ? 'text-red-700' : ''}`}>{inr(spent)} planned, {inr(Math.abs(p.budget - spent))} {spent > p.budget ? 'over budget' : 'remaining'}</p>
       {categories.map(c => { const total = p.expenses.filter(e => e.category === c).reduce((s, e) => s + e.amount, 0)
         return total > 0 && <p key={c} className="flex justify-between"><span>{c}</span><span>{inr(total)}</span></p> })}
       {p.expenses.map(e => <div key={e.id} className="my-2 flex gap-2">

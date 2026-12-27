@@ -8,7 +8,7 @@ export function Trips() {
     <h1>Group trips</h1>
     <p role="alert">{error}</p>
     {!loading && !error && !data.length && <p>No trips published yet.</p>}
-    <div className="grid-cards">{data.map(t => <article key={t.id} className="border-t-4 border-forest pt-3">
+    <div className="grid-cards">{data.map(t => <article key={t.id} className="card">
       <h2>{t.title}</h2>
       <p>{t.destination}, {t.days} days from {t.start_date}</p>
       <p className="font-semibold">₹{t.price.toLocaleString('en-IN')} per person</p>

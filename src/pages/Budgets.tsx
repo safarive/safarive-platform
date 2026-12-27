@@ -9,7 +9,7 @@ export function Budgets() {
   return <>
     <h1>Budgets</h1>
     <p role="alert">{error}</p>
-    <ul className="divide-y divide-forest/20">{data.map(p => <li key={p.id} className="py-3">
+    <ul className="card rows empty:hidden">{data.map(p => <li key={p.id} className="py-3">
       <Link className="link font-semibold" to={`/plan/${p.id}`}>{p.title}</Link>
       <span className="block">{inr(p.expenses.reduce((s, e) => s + e.amount, 0))} planned of {inr(Number(p.budget))}</span>
     </li>)}</ul>
